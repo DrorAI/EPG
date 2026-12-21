@@ -2,9 +2,9 @@ name: EPG
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0 2 * * *"   # כל יום ב-02:00 UTC
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 jobs:
@@ -15,6 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 epg_server.py --once
+      - name: Save channel list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels_live.csv
+          git diff --cached --quiet || (git commit -m "Update channel list" && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
