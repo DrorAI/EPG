@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""שרת EPG: ממזג קובצי XMLTV ומגיש אותם ב-HTTP. ללא ספריות חיצוניות."""
+import copy, csv, gzip, os, re, sys, threading, time, urllib.request
+import xml.etree.ElementTree as ET
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+SOURCES = [  # לפי סדר עדיפות
+    "https://iptv-epg.org/files/epg-il.xml.gz",
+    "https://www.open-epg.com/files/israel.xml.gz",
+    "http://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz",
+]
+PORT = int(os.environ.get("PORT", 8080))
+REFRESH_HOURS = 12
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal EPG)"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        data = r.read()
+    if data[:2] == b"\x1f\x8b":
+        data = gzip.decompress(data)
+    return ET.fromstring(data)
+
+
+def norm(name):
+    name = re.sub(r"\.il\b|\b(hd|fhd|sd|il)\b", "", name.lower())
+    return re.sub(r"[^0-9a-zא-ת+]", "", name)
+
+
+def load_map():
+    """התאמות ידניות מ-channels.csv שליד הסקריפט (אם קיים)."""
+    path = os.path.join(os.path.dirname(OUT), "channels.csv")
+    fixed = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                for col in ("iptv-epg", "open-epg", "epgshare"):
+                    for cid in filter(None, row[col].split(" | ")):
+                        fixed[cid] = row["ID ראשי"]
+    return fixed
+
+
+def build():
+    channels, programmes, lookup = {}, {}, {}
+    fixed = load_map()
+    ok = 0
+    for url in SOURCES:
+        try:
+            root = fetch(url)
+        except Exception as e:
+            print(f"שגיאה ב-{url}: {e}", flush=True)
+            continue
+        ok += 1
+        idmap = {}
+        for ch in root.findall("channel"):
+            cid = ch.get("id")
+            if not cid:
+                continue
+            names = [n.text.strip() for n in ch.findall("display-name") if n.text and n.text.strip()]
+            keys = [k for k in map(norm, names or [cid]) if k]
+            main = fixed.get(cid) or (cid if cid in channels else next((lookup[k] for k in keys if k in lookup), cid))
+            if main not in channels:
+                channels[main] = {"el": ch, "name": names[0] if names else cid, "aliases": set()}
+            if main != cid:
+                channels[main]["aliases"].add(cid)
+            for k in keys:
+                lookup.setdefault(k, main)
+            idmap[cid] = main
+        found = {}
+        for p in root.findall("programme"):
+            main = idmap.get(p.get("channel"))
+            if main:
+                p.set("channel", main)
+                found.setdefault(main, []).append(p)
+        for main, items in found.items():
+            programmes.setdefault(main, items)  # מקור אחד לערוץ, בלי חפיפות
+        print(f"{url}: {len(idmap)} ערוצים", flush=True)
+
+    if not ok or not channels:
+        print("לא התקבלו נתונים, הקובץ הקודם נשמר", flush=True)
+        return
+
+    tv = ET.Element("tv", {"generator-info-name": "my-epg"})
+    for cid, c in channels.items():
+        el = copy.deepcopy(c["el"])
+        el.set("id", cid)
+        tv.append(el)
+        # כפילות לפי ID חלופי, כדי שכל tvg-id בפלייליסט יתאים
+        for alias in c["aliases"]:
+            if alias not in channels:
+                dup = copy.deepcopy(el)
+                dup.set("id", alias)
+                tv.append(dup)
+    for cid, items in programmes.items():
+        tv.extend(items)
+        for alias in channels[cid]["aliases"]:
+            if alias not in channels:
+                for p in items:
+                    dup = copy.deepcopy(p)
+                    dup.set("channel", alias)
+                    tv.append(dup)
+
+    xml = ET.tostring(tv, encoding="utf-8", xml_declaration=True)
+    write("epg.xml", xml)
+    write("epg.xml.gz", gzip.compress(xml))
+
+    path = os.path.join(OUT, "channels.csv")
+    with open(path + ".tmp", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["שם הערוץ", "ID", "IDs חלופיים", "מספר תוכניות"])
+        for cid, c in sorted(channels.items(), key=lambda x: x[1]["name"].lower()):
+            w.writerow([c["name"], cid, " | ".join(sorted(c["aliases"])), len(programmes.get(cid, []))])
+    os.replace(path + ".tmp", path)
+    print(f"נוצרו {len(channels)} ערוצים", flush=True)
+
+
+def write(name, data):
+    path = os.path.join(OUT, name)
+    with open(path + ".tmp", "wb") as f:
+        f.write(data)
+    os.replace(path + ".tmp", path)
+
+
+def refresh():
+    while True:
+        try:
+            build()
+        except Exception as e:
+            print(f"הבנייה נכשלה: {e}", flush=True)
+        time.sleep(REFRESH_HOURS * 3600)
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    if "--once" in sys.argv:  # בנייה חד-פעמית (GitHub Actions)
+        build()
+        sys.exit(0 if os.path.exists(os.path.join(OUT, "epg.xml.gz")) else 1)
+    threading.Thread(target=refresh, daemon=True).start()
+    print(f"השרת רץ: http://localhost:{PORT}/epg.xml.gz", flush=True)
+    ThreadingHTTPServer(("0.0.0.0", PORT), partial(SimpleHTTPRequestHandler, directory=OUT)).serve_forever()
