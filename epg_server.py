@@ -56,6 +56,11 @@ def load_map():
 def build():
     channels, programmes, lookup = {}, {}, {}
     fixed = load_map()
+    titles = {}
+    table = os.path.join(os.path.dirname(OUT), "channels.csv")
+    if os.path.exists(table):
+        with open(table, encoding="utf-8-sig", newline="") as f:
+            titles = {r["שם הערוץ"]: r["ID ראשי"] for r in csv.DictReader(f)}
     ok = 0
     for url in SOURCES:
         try:
@@ -79,6 +84,7 @@ def build():
             for k in keys:
                 lookup.setdefault(k, main)
             idmap[cid] = main
+            channels[main].setdefault("src", [set(), set(), set()])[SOURCES.index(url)].add(cid)
         found = {}
         for p in root.findall("programme"):
             main = idmap.get(p.get("channel"))
@@ -124,6 +130,16 @@ def build():
         for cid, c in sorted(channels.items(), key=lambda x: x[1]["name"].lower()):
             w.writerow([c["name"], cid, " | ".join(sorted(c["aliases"])), len(programmes.get(cid, []))])
     os.replace(path + ".tmp", path)
+
+    # אותה תבנית כמו channels.csv, נשמר במאגר ומתעדכן בכל בנייה
+    live = os.path.join(os.path.dirname(OUT), "channels_live.csv")
+    with open(live, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["שם הערוץ", "ID ראשי", "iptv-epg", "open-epg", "epgshare", "יש לוח"])
+        for cid, c in sorted(channels.items(), key=lambda x: x[1]["name"].lower()):
+            name = next((n for n, main in titles.items() if main == cid), c["name"])
+            w.writerow([name, cid] + [" | ".join(sorted(x)) for x in c["src"]]
+                       + ["כן" if programmes.get(cid) else "לא"])
 
     rows = "".join(
         "<tr><td>{}</td><td dir=ltr>{}</td><td dir=ltr>{}</td><td>{}</td></tr>".format(
