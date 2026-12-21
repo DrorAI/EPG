@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """שרת EPG: ממזג קובצי XMLTV ומגיש אותם ב-HTTP. ללא ספריות חיצוניות."""
-import copy, csv, gzip, os, re, sys, threading, time, urllib.request
+import copy, csv, gzip, html, os, re, sys, threading, time, urllib.request
 import xml.etree.ElementTree as ET
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -13,6 +13,17 @@ SOURCES = [  # לפי סדר עדיפות
 PORT = int(os.environ.get("PORT", 8080))
 REFRESH_HOURS = 12
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
+
+
+PAGE = """<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ערוצי EPG</title>
+<style>body{font-family:Arial,sans-serif;margin:16px}input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
+table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid #ccc;padding:6px;text-align:right;overflow-wrap:anywhere}</style>
+<h1>רשימת ערוצים</h1><p>{count} ערוצים, עודכן ב-{date}. <a href="channels.csv">הורדת CSV</a></p>
+<input id="q" placeholder="חיפוש לפי שם או ID">
+<table><thead><tr><th>שם הערוץ</th><th>ID</th><th>IDs חלופיים</th><th>תוכניות</th></tr></thead><tbody>{rows}</tbody></table>
+<script>q.oninput=()=>{for(const r of document.querySelectorAll("tbody tr"))r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase())}</script>
+</html>"""
 
 
 def fetch(url):
@@ -113,6 +124,15 @@ def build():
         for cid, c in sorted(channels.items(), key=lambda x: x[1]["name"].lower()):
             w.writerow([c["name"], cid, " | ".join(sorted(c["aliases"])), len(programmes.get(cid, []))])
     os.replace(path + ".tmp", path)
+
+    rows = "".join(
+        "<tr><td>{}</td><td dir=ltr>{}</td><td dir=ltr>{}</td><td>{}</td></tr>".format(
+            html.escape(c["name"]), html.escape(cid),
+            html.escape(" | ".join(sorted(c["aliases"]))), len(programmes.get(cid, [])))
+        for cid, c in sorted(channels.items(), key=lambda x: x[1]["name"].lower()))
+    page = PAGE.replace("{count}", str(len(channels))).replace(
+        "{date}", time.strftime("%d/%m/%Y %H:%M UTC", time.gmtime())).replace("{rows}", rows)
+    write("index.html", page.encode("utf-8"))
     print(f"נוצרו {len(channels)} ערוצים", flush=True)
 
 
