@@ -8,12 +8,10 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 SOURCES = [  # לפי סדר עדיפות
     "https://iptv-epg.org/files/epg-il.xml.gz",
     "https://www.open-epg.com/files/israel.xml.gz",
-    "http://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz",
-    "https://epg.pw/xmltv/epg.xml.gz",  # קובץ עולמי: נשמרים רק ערוצים עם שם בעברית
+    "https://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz",
+    "https://raw.githubusercontent.com/amitu20/il-epg/main/epg.xml.gz",
 ]
-COLUMNS = ["iptv-epg", "open-epg", "epgshare", "epg.pw"]  # עמודה לכל מקור, באותו סדר
-FILTERED = {"https://epg.pw/xmltv/epg.xml.gz"}
-HEBREW = re.compile("[\u0590-\u05FF]")
+COLUMNS = ["iptv-epg", "open-epg", "epgshare", "amitu20"]  # עמודה לכל מקור, באותו סדר
 PORT = int(os.environ.get("PORT", 8080))
 REFRESH_HOURS = 12
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
@@ -30,34 +28,25 @@ table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid
 </html>"""
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal EPG)"})
+def download(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal EPG)", "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=90) as r:
-        data = r.read()
+        return r.read()
+
+
+def fetch(url):
+    try:
+        data = download(url)
+    except Exception:
+        # ניסיון נוסף עם הפרוטוקול השני (http/https)
+        other = ("http://" + url[8:]) if url.startswith("https://") else ("https://" + url[7:])
+        try:
+            data = download(other)
+        except Exception:
+            raise
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
     return ET.fromstring(data)
-
-
-def fetch_hebrew(url):
-    """קורא קובץ עולמי בזרימה ושומר רק ערוצים עם שם בעברית ואת התוכניות שלהם."""
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal EPG)"})
-    tv, keep, root = ET.Element("tv"), set(), None
-    with urllib.request.urlopen(req, timeout=180) as r:
-        f = gzip.GzipFile(fileobj=r) if url.endswith(".gz") else r
-        for event, el in ET.iterparse(f, events=("start", "end")):
-            if root is None:
-                root = el
-            if event != "end" or el.tag not in ("channel", "programme"):
-                continue
-            if el.tag == "channel":
-                if any(HEBREW.search(n.text or "") for n in el.findall("display-name")):
-                    keep.add(el.get("id"))
-                    tv.append(el)
-            elif el.get("channel") in keep:
-                tv.append(el)
-            root.clear()  # חוסך זיכרון בקובץ הענק
-    return tv
 
 
 def norm(name):
@@ -91,7 +80,7 @@ def build():
     ok = 0
     for url in SOURCES:
         try:
-            root = fetch_hebrew(url) if url in FILTERED else fetch(url)
+            root = fetch(url)
         except Exception as e:
             print(f"שגיאה ב-{url}: {e}", flush=True)
             continue
