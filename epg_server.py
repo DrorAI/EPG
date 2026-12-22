@@ -9,7 +9,11 @@ SOURCES = [  # לפי סדר עדיפות
     "https://iptv-epg.org/files/epg-il.xml.gz",
     "https://www.open-epg.com/files/israel.xml.gz",
     "http://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz",
+    "https://epg.pw/xmltv/epg.xml.gz",  # קובץ עולמי: נשמרים רק ערוצים עם שם בעברית
 ]
+COLUMNS = ["iptv-epg", "open-epg", "epgshare", "epg.pw"]  # עמודה לכל מקור, באותו סדר
+FILTERED = {"https://epg.pw/xmltv/epg.xml.gz"}
+HEBREW = re.compile("[\u0590-\u05FF]")
 PORT = int(os.environ.get("PORT", 8080))
 REFRESH_HOURS = 12
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
@@ -35,6 +39,27 @@ def fetch(url):
     return ET.fromstring(data)
 
 
+def fetch_hebrew(url):
+    """קורא קובץ עולמי בזרימה ושומר רק ערוצים עם שם בעברית ואת התוכניות שלהם."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal EPG)"})
+    tv, keep, root = ET.Element("tv"), set(), None
+    with urllib.request.urlopen(req, timeout=180) as r:
+        f = gzip.GzipFile(fileobj=r) if url.endswith(".gz") else r
+        for event, el in ET.iterparse(f, events=("start", "end")):
+            if root is None:
+                root = el
+            if event != "end" or el.tag not in ("channel", "programme"):
+                continue
+            if el.tag == "channel":
+                if any(HEBREW.search(n.text or "") for n in el.findall("display-name")):
+                    keep.add(el.get("id"))
+                    tv.append(el)
+            elif el.get("channel") in keep:
+                tv.append(el)
+            root.clear()  # חוסך זיכרון בקובץ הענק
+    return tv
+
+
 def norm(name):
     name = re.sub(r"\.il\b|\b(hd|fhd|sd|il)\b", "", name.lower())
     return re.sub(r"[^0-9a-zא-ת+]", "", name)
@@ -47,8 +72,8 @@ def load_map():
     if os.path.exists(path):
         with open(path, encoding="utf-8-sig", newline="") as f:
             for row in csv.DictReader(f):
-                for col in ("iptv-epg", "open-epg", "epgshare"):
-                    for cid in filter(None, row[col].split(" | ")):
+                for col in COLUMNS:
+                    for cid in filter(None, (row.get(col) or "").split(" | ")):
                         fixed[cid] = row["ID ראשי"]
     return fixed
 
@@ -61,10 +86,12 @@ def build():
     if os.path.exists(table):
         with open(table, encoding="utf-8-sig", newline="") as f:
             titles = {r["שם הערוץ"]: r["ID ראשי"] for r in csv.DictReader(f)}
+    for name, main in titles.items():  # השמות בטבלה משמשים גם להתאמת מקורות חדשים
+        lookup.setdefault(norm(name), main)
     ok = 0
     for url in SOURCES:
         try:
-            root = fetch(url)
+            root = fetch_hebrew(url) if url in FILTERED else fetch(url)
         except Exception as e:
             print(f"שגיאה ב-{url}: {e}", flush=True)
             continue
@@ -84,7 +111,7 @@ def build():
             for k in keys:
                 lookup.setdefault(k, main)
             idmap[cid] = main
-            channels[main].setdefault("src", [set(), set(), set()])[SOURCES.index(url)].add(cid)
+            channels[main].setdefault("src", [set() for _ in SOURCES])[SOURCES.index(url)].add(cid)
         found = {}
         for p in root.findall("programme"):
             main = idmap.get(p.get("channel"))
@@ -135,7 +162,7 @@ def build():
     live = os.path.join(os.path.dirname(OUT), "channels_live.csv")
     with open(live, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["שם הערוץ", "ID ראשי", "iptv-epg", "open-epg", "epgshare", "יש לוח"])
+        w.writerow(["שם הערוץ", "ID ראשי"] + COLUMNS + ["יש לוח"])
         for cid, c in sorted(channels.items(), key=lambda x: x[1]["name"].lower()):
             name = next((n for n, main in titles.items() if main == cid), c["name"])
             w.writerow([name, cid] + [" | ".join(sorted(x)) for x in c["src"]]
