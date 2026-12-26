@@ -1,7 +1,6 @@
 ﻿שם הערוץ,ID ראשי,iptv-epg,open-epg,epgshare,amitu20,יש לוח
 A Plus,aplus.il,,aplus.il,,tm213,כן
 ABC News,tm228,,,,tm228,כן
-Beautyz,tm121,,,,tm121,כן
 DW English HD,dwenglish.il,,dwenglish.il,DW.English.HD.il,,לא
 DW רוסית,dwrussian.il,,dwrussian.il,DW.רוסית.il,,לא
 FOMO,fomo.il,,fomo.il,FOMO.il,tm52,כן
@@ -11,8 +10,6 @@ FreeTV  מוזיקה,tm70,,,,tm70,כן
 FreeTV 10 STARS סרטים,freetv10stars.il,,freetv10stars.il,,tm112,כן
 FreeTV אוכל,freetvfood.il,,freetvfood.il,,tm6,כן
 FreeTV גלובל,freetvglobal.il,,freetvglobal.il,,tm180,כן
-FreeTV דוקו,freetvdoco.il,,freetvdoco.il,,tm20,כן
-FreeTV לייף סטייל,freetvlifestyle.il,,freetvlifestyle.il,,tm37,כן
 FreeTV סדרות דרמה,freetvdramaseries.il,,freetvdramaseries.il,,tm76,כן
 FreeTV סדרות קומדיה 2,tm176,,,,tm176,כן
 FreeTV סדרות קומדיה,freetvcomedyseries.il,,freetvcomedyseries.il,,tm32,כן
@@ -31,148 +28,395 @@ i24 French,i24french.il,,i24french.il,i24NEWS.FRENCH.il,,כן
 i24 עברית,i24hebrew.il,,i24hebrew.il,עברית.i24.il,tm109 | tm28,כן
 i24 Arabic,i24newsarabic.il,,i24newsarabic.il,i24NEWS.ARABIC.il,,כן
 1+1,1+1.il,1+1.il,1and1.il,,,כן
-5 GOLD,5GOLD.il,5GOLD.il,sport5gold.il,5GOLD.il | ספורט.5.גולד.il,tm49,כן
-5 LIVE,5LIVEHD.il,5LIVEHD.il,sport5live.il,5LIVE.HD.il | ספורט.5.לייב.il,tm152 | tm41,כן
+IL - 16 Channel,16channel.il,16channel.il,,,,כן
+5 GOLD,5GOLD.il,5GOLD.il | sport5gold.il,sport5gold.il,5GOLD.il | ספורט.5.גולד.il,tm49,כן
+5 LIVE,5LIVEHD.il,5LIVEHD.il | sport5live.il,sport5live.il,5LIVE.HD.il | ספורט.5.לייב.il,tm152 | tm41,כן
 5 PLUS,5PLUSHD.il,5PLUSHD.il,sport5plus.il,5PLUS.HD.il | ספורט.5.פלוס.il,tm151 | tm92,כן
 5 SPORT 4K,5SPORT4K.il,5SPORT4K.il,sport54k.il,,tm56,כן
 ספורט 5,5sportHD.il,5sportHD.il,5sportlive.il | sport5.il | sport5hd.il,5SPORT.HD.il | ספורט.5.שידור.חי.il,tm10 | tm150 | tm68,כן
-5 STARS,5STARS.il,5STARS.il,sport5stars.il,5STARS.il,tm100,כן
+5 STARS,5STARS.il,5STARS.il | sport5stars.il,sport5stars.il,5STARS.il,tm100,כן
 Animal Planet,AnimalPlanet.il,AnimalPlanet.il,animalplanet.il,animal.planet.il,tm218,כן
 ARTE,ARTE.il,ARTE.il,arte.il,,,כן
+IL - Aruch Hayeladim,aruchhayeladim.il,aruchhayeladim.il,,,,כן
+IL - Aruch Sdarot Hahodiot,aruchsdarothahodiot.il,aruchsdarothahodiot.il,,,,כן
+IL - Aruch Sdarot Hahodiot 2,aruchsdarothahodiot2.il,aruchsdarothahodiot2.il,,,,כן
+IL - Baby TV,babytv.il,babytv.il,,,,כן
+IL - Bama Israelit,bamaisraelit.il,bamaisraelit.il,,,,כן
+Beautyz,tm121,beautyz.il,,,tm121,כן
+האח הגדול,האחהגדול.il,bigbrother.il,bigbrother.il,האח.הגדול.LIVE.il,,כן
+IL - Bloomington FOX WYZZ,bloomingtonfoxwyzz.il,bloomingtonfoxwyzz.il,,,,כן
 BOBER,BOBER.il,BOBER.il,bober.il,,,כן
 BollyShow,BollyShow.il,BollyShow.il,bollyshow.il,,,כן
+BollywooD HD,tm221,bollywood.il,,,,כן
+IL - Bollywood Movies,bollywoodmovies.il,bollywoodmovies.il,,,,כן
+IL - Carbondale PBS WSIU,carbondalepbswsiu.il,carbondalepbswsiu.il,,,,כן
 CAROUSEL,CAROUSEL.il,CAROUSEL.il,carousel.il,,,כן
+IL - CBS BEARS CHICAGO,cbsbearschicago.il,cbsbearschicago.il,,,,כן
 CCTV NEWS,CCTVNEWS.il,CCTVNEWS.il,cctvnews.il,,,כן
+IL - Cellcom,cellcom.il,cellcom.il,,,,כן
+IL - Cellcom Doco,cellcomdoco.il,cellcomdoco.il,,,,כן
+IL - Cellcom Movies Action,cellcommoviesaction.il,cellcommoviesaction.il,,,,כן
+IL - Cellcom Movies Kids,cellcommovieskids.il,cellcommovieskids.il,,,,כן
+IL - Cellcom TV Shows,cellcomtvshows.il,cellcomtvshows.il,,,,כן
+IL - CellcomIL,cellcomil.il,cellcomil.il,,,,כן
 CGTN DOCUMENTARY,CGTNDOCUMENTARY.il,CGTNDOCUMENTARY.il,cgtndocumentary.il,,,כן
+IL - Champaign ABC WICS,champaignabcwics.il,champaignabcwics.il,,,,כן
+IL - Champaign CBS WCIA,champaigncbswcia.il,champaigncbswcia.il,,,,כן
+IL - Champaign CW WBUI,champaigncwwbui.il,champaigncwwbui.il,,,,כן
+IL - Champaign FOX WRSP,champaignfoxwrsp.il,champaignfoxwrsp.il,,,,כן
+IL - Champaign NBC WAND,champaignnbcwand.il,champaignnbcwand.il,,,,כן
 CHANNEL 1 RUS,CHANNEL1RUS.il,CHANNEL1RUS.il,channel1rus.il,,,כן
+IL - Channel 1 Russia,channel1russia.il,channel1russia.il,,,,כן
+IL - Channel 10,channel10.il,channel10.il,,,,כן
+IL - Channel 16,channel16.il,channel16.il,,,,כן
+IL - Channel 20,channel20.il,channel20.il,,,,כן
+IL - Channel 24,channel24.il,channel24.il,,,,כן
+ערוץ 9,9.il,channel9.il,9.il | channel9.il,ערוץ.9.il | ערוץ.9.שידור.חי.il,tm51,כן
+IL - Chicago CBS WBBM,chicagocbswbbm.il,chicagocbswbbm.il,,,,כן
+IL - Chicago CW WPWR,chicagocwwpwr.il,chicagocwwpwr.il,,,,כן
+IL - Chicago MyNet WPWR,chicagomynetwpwr.il,chicagomynetwpwr.il,,,,כן
+IL - Chicago NBC WMAQ,chicagonbcwmaq.il,chicagonbcwmaq.il,,,,כן
+IL - CHICAGO PBS WTTW,chicagopbswttw.il,chicagopbswttw.il,,,,כן
+IL - Chicago Telemundo WSNS,chicagotelemundowsns.il,chicagotelemundowsns.il,,,,כן
+IL - Chicago The U WCIU,chicagotheuwciu.il,chicagotheuwciu.il,,,,כן
+IL - Chicago Univision WGBO,chicagounivisionwgbo.il,chicagounivisionwgbo.il,,,,כן
+IL - Chicago WGBO,chicagowgbo.il,chicagowgbo.il,,,,כן
+IL - Classic Comedy Channel,classiccomedychannel.il,classiccomedychannel.il,,,,כן
 CLASSICA,CLASSICA.il,CLASSICA.il,classica.il,,,כן
 CNN,CNN.il,CNN.il,cnn.il,,,כן
 CTC,CTC.il,CTC.il,ctc.il,,,כן
 Daystar,Daystar.il,Daystar.il,daystar.il,DAYSTAR.il,,כן
+IL - Design Channel,designchannel.il,designchannel.il,,,,כן
+IL - Discovery Channel,discoverychannel.il,discoverychannel.il,,,,כן
+IL - Disney Channel,disneychannel.il,disneychannel.il,,,,כן
+IL - Disney Jr,disneyjr.il,disneyjr.il,,,,כן
+IL - Doco,doco.il,doco.il,,,,כן
 DOM KINO,DOMKINO.il,DOMKINO.il,domikino.il,,,כן
+IL - Dramot Youmiyout,dramotyoumiyout.il,dramotyoumiyout.il,,,,כן
+IL - DÉireann,déireann.il,déireann.il,,,,כן
+IL - E ROCKFORD,erockford.il,erockford.il,,,,כן
 ערוץ הבידור E!,E!.il,E!.il,eentertainment.il,E!.il | ערוץ.הבידור.E.il,tm54,כן
-Eurosport 1,EUROSPORT.il,EUROSPORT.il,eurosport1.il,Eurosport.il | יורוספורט.1.HD.il,tm161,כן
+IL - Edge Sport,edgesport.il,edgesport.il,,,,כן
+IL - Ego Channel,egochannel.il,egochannel.il,,,,כן
+IL - Ego Total,egototal.il,egototal.il,,,,כן
+IL - Erez Nehederet,ereznehederet.il,ereznehederet.il,,,,כן
+Eurosport 1,EUROSPORT.il,EUROSPORT.il | eurosport1.il,eurosport1.il,Eurosport.il | יורוספורט.1.HD.il,tm161,כן
 Eurosport 2,EUROSPORT2.il,EUROSPORT2.il,eurosport2.il,יורוספורט.2.HD.il,tm103,כן
 Eurostar,Eurostar.il,Eurostar.il,eurostar.il,,,כן
+IL - Fashion,fashion.il,fashion.il,,,,כן
+IL - FeeTV LifeStyle,feetvlifestyle.il,feetvlifestyle.il,,,,כן
+IL - FeeTV Movies Family,feetvmoviesfamily.il,feetvmoviesfamily.il,,,,כן
+IL - FeeTV Savri,feetvsavri.il,feetvsavri.il,,,,כן
+IL - FloHoops 29 2026 St Vincent College vs Benedictine,event-23766,event-23766,,,,כן
+IL - FloHoops 29 2026 St Vincent College vs Benedictine Mens Mon Dec 28 2026 1100AM ET,event-23767,event-23767,,,,כן
 FOX NEWS,FOXNEWS.il,FOXNEWS.il,foxnews.il,,,כן
 FRANCE 24,FRANCE24.il,FRANCE24.il,france24.il,,,כן
 FRANCE 3,FRANCE3.il,FRANCE3.il,france3.il,,,כן
 FRANCE2,FRANCE2.il,FRANCE2.il,france2.il,,,כן
+IL - Free Israeli Movies,freeisraelimovies.il,freeisraelimovies.il,,,,כן
+IL - Free Movies 10 Stars,freemovies10stars.il,freemovies10stars.il,,,,כן
+IL - Free Movies Action,freemoviesaction.il,freemoviesaction.il,,,,כן
+IL - Free Movies Comedy,freemoviescomedy.il,freemoviescomedy.il,,,,כן
+IL - Free Movies Drama,freemoviesdrama.il,freemoviesdrama.il,,,,כן
+IL - Free Movies Family,freemoviesfamily.il,freemoviesfamily.il,,,,כן
+IL - Free Movies Horror,freemovieshorror.il,freemovieshorror.il,,,,כן
+IL - Free Movies Romantic,freemoviesromantic.il,freemoviesromantic.il,,,,כן
+IL - Free Series Global,freeseriesglobal.il,freeseriesglobal.il,,,,כן
+IL - Free Tv Comedy,freetvcomedy.il,freetvcomedy.il,,,,כן
+IL - Free TV Comedy 2,freetvcomedy2.il,freetvcomedy2.il,,,,כן
+IL - Free Tv Cooking,freetvcooking.il,freetvcooking.il,,,,כן
+FreeTV דוקו,freetvdoco.il,freetvdoco.il,freetvdoco.il,,tm20,כן
+IL - Free Tv Feel Good,freetvfeelgood.il,freetvfeelgood.il,,,,כן
+IL - Free Tv Karaoke,freetvkaraoke.il,freetvkaraoke.il,,,,כן
+FreeTV לייף סטייל,freetvlifestyle.il,freetvlifestyle.il,freetvlifestyle.il,,tm37,כן
+IL - Free TV Movies 10 Stars,freetvmovies10stars.il,freetvmovies10stars.il,,,,כן
+IL - Free TV Movies Feel Good,freetvmoviesfeelgood.il,freetvmoviesfeelgood.il,,,,כן
+IL - Free Tv Teva,freetvteva.il,freetvteva.il,,,,כן
+IL - Free Tv Сomedy 2,freetvсomedy2.il,freetvсomedy2.il,,,,כן
+IL - FreeTV Eretz Nehederet,freetveretznehederet.il,freetveretznehederet.il,,,,כן
+IL - FreeTV Movies Action,freetvmoviesaction.il,freetvmoviesaction.il,,,,כן
+IL - FreeTV Movies Comedy,freetvmoviescomedy.il,freetvmoviescomedy.il,,,,כן
+IL - FreeTV Movies Drama,freetvmoviesdrama.il,freetvmoviesdrama.il,,,,כן
+IL - FreeTV Movies Horror,freetvmovieshorror.il,freetvmovieshorror.il,,,,כן
+IL - FreeTV Movies Israeli,freetvmoviesisraeli.il,freetvmoviesisraeli.il,,,,כן
+IL - FreeTV Movies Romantic,freetvmoviesromantic.il,freetvmoviesromantic.il,,,,כן
+IL - FreeTV Movies Thriller,freetvmoviesthriller.il,freetvmoviesthriller.il,,,,כן
+IL - FreeTV Series Comedy,freetvseriescomedy.il,freetvseriescomedy.il,,,,כן
+IL - FreeTV Series Comedy 2,freetvseriescomedy2.il,freetvseriescomedy2.il,,,,כן
+IL - FreeTV Series Drama,freetvseriesdrama.il,freetvseriesdrama.il,,,,כן
+IL - FreeTV Series Global,freetvseriesglobal.il,freetvseriesglobal.il,,,,כן
+IL - FreeTV סרטים אימהil,freetvסרטיםאימהil.il,freetvסרטיםאימהil.il,,,,כן
+IL - Game Show,gameshow.il,gameshow.il,,,,כן
+IL - Good Life TV,goodlifetv.il,goodlifetv.il,,,,כן
+IL - GoodLife,goodlife.il,goodlife.il,,,,כן
 GTV,GTV.il,GTV.il,,,,כן
+IL - Harrisburg ABC WSIL,harrisburgabcwsil.il,harrisburgabcwsil.il,,,,כן
+IL - Harrisburg CW KFVSD2,harrisburgcwkfvsd2.il,harrisburgcwkfvsd2.il,,,,כן
+IL - Harrisburg FOX KBSI,harrisburgfoxkbsi.il,harrisburgfoxkbsi.il,,,,כן
+IL - Harrisburg MY49 WDKA,harrisburgmy49wdka.il,harrisburgmy49wdka.il,,,,כן
+IL - Harrisburg MyNet WDKA,harrisburgmynetwdka.il,harrisburgmynetwdka.il,,,,כן
+IL - Harrisburg NBC WPSD,harrisburgnbcwpsd.il,harrisburgnbcwpsd.il,,,,כן
+IL - Healt,healt.il,healt.il,,,,כן
+IL - Health,health.il,health.il,,,,כן
+IL - Health Channel,healthchannel.il,healthchannel.il,,,,כן
+IL - Hidabroot,hidabroot.il,hidabroot.il,,,,כן
+IL - Holiday channel,holidaychannel.il,holidaychannel.il,,,,כן
+IL - Hop,hop.il,hop.il,,,,כן
+IL - HOP Childhood,hopchildhood.il,hopchildhood.il,,,,כן
+IL - Hop Israeli Childhood,hopisraelichildhood.il,hopisraelichildhood.il,,,,כן
+IL - Hop Pele,hoppele.il,hoppele.il,,,,כן
 HOT 3,HOT3.il,HOT3.il,hot3.il,,,כן
 HOT 8,HOT8.il,HOT8.il,hot8.il,,,כן
+IL - HOT Bidur,hotbidur.il,hotbidur.il,,,,כן
+IL - HOT Bollywood,hotbollywood.il,hotbollywood.il,,,,כן
+IL - Hot Buzz,hotbuzz.il,hotbuzz.il,,,,כן
 HOT Cinema 1,HOTCinema1.il,HOTCinema1.il,hotcinema1.il,,tm171,כן
 HOT Cinema 2,HOTCinema2.il,HOTCinema2.il,hotcinema2.il,,tm172,כן
 HOT Cinema 3,HOTCinema3.il,HOTCinema3.il,hotcinema3.il,,tm173,כן
 HOT Cinema 4,HOTCinema4.il,HOTCinema4.il,hotcinema4.il,,tm174,כן
+IL - HOT Cinema Family,hotcinemafamily.il,hotcinemafamily.il,,,,כן
+IL - HOT Cinema Israeli,hotcinemaisraeli.il,hotcinemaisraeli.il,,,,כן
+IL - HOT Comedy,hotcomedy.il,hotcomedy.il,,,,כן
 HOT Comedy Central,HOTComedyCentral.il,HOTComedyCentral.il,hotcomedycentral.il,,,כן
 HOT Entertainment,HOTEntertainment.il,HOTEntertainment.il,hotentertainment.il,,,כן
 HOT HBO,HOTHBO.il,HOTHBO.il,hothbo.il,,,כן
 HOT Luli,HOTLuli.il,HOTLuli.il,hotluli.il,,,כן
 HOT Real,HOTReal.il,HOTReal.il,,,,כן
+IL - HOT Senior,hotsenior.il,hotsenior.il,,,,כן
 HOT Zone,HOTZone.il,HOTZone.il,hotzone.il,,tm164,כן
+IL - Humor,humor.il,humor.il,,,,כן
+IL - Humor Channel,humorchannel.il,humorchannel.il,,,,כן
+IL - Humor channel 2,humorchannel2.il,humorchannel2.il,,,,כן
+IL - i 24,i24.il,i24.il,,,,כן
 I.E.T.V.,IETV.il,IETV.il,ietv.il,,,כן
+IL - i24 News,i24news.il,i24news.il | i24newsعربى.il,,,,כן
+IL - i24 news heb,i24newsheb.il,i24newsheb.il,,,,כן
 Investigation Discovery,InvestigationDiscovery.il,InvestigationDiscovery.il,investigationdiscovery.il,,,כן
+IL - ISRAEL,israel.il,israel.il,,,,כן
+IL - Israeli Fashion,israelifashion.il,israelifashion.il,,,,כן
+IL - iTV Store Portal,itvstoreportal.il,itvstoreportal.il,,,,כן
 Jim Jam,JimJam.il,JimJam.il,jimjam.il,,,כן
 Jim Jam RUS,JimJamRUS.il,JimJamRUS.il,jimjamrus.il,,,כן
+IL - Kalkala 10,kalkala10.il,kalkala10.il,,,,כן
+IL - Kan 11,kan11.il,kan11.il,,,,כן
+IL - Kan Chinuchit 23,kanchinuchit23.il,kanchinuchit23.il,,,,כן
+IL - Kan Educational,kaneducational.il,kaneducational.il,,,,כן
+IL - KAN23,kan23.il,kan23.il,,,,כן
+IL - Keshet 12,keshet12.il,keshet12.il,,,,כן
+IL - legame,legame.il,legame.il,,,,כן
+לוגי,logi.il,logi.il,logi.il,לוגי.il,tm89,כן
+IL - Love Channel,lovechannel.il,lovechannel.il,,,,כן
+IL - Luli,luli.il,luli.il,,,,כן
+IL - Makan 33,makan33.il,makan33.il,,,,כן
 Mediaset,Mediaset.il,Mediaset.il,mediaset.il,,,כן
+IL - Mediterranean,mediterranean.il,mediterranean.il,,,,כן
+IL - Mekan,mekan.il,mekan.il,,,,כן
+IL - mese degli dei,mesedeglidei.il,mesedeglidei.il,,,,כן
 METV,METV.il,METV.il,metv.il,,,כן
+IL - Molineo PBS WQPT,molineopbswqpt.il,molineopbswqpt.il,,,,כן
 MTV,MTV.il,MTV.il,mtv.il,,,כן
 IL - MTV 00's,MTV00's.il,MTV00's.il,,,,כן
 MTV HITS,MTVHITS.il,MTVHITS.il,mtvhits.il,,,כן
 NASHE KINO,NASHEKINO.il,NASHEKINO.il,nsshekino.il,,,כן
+IL - Nat Geo,natgeo.il,natgeo.il,,,,כן
+IL - Nat Geo Wild,natgeowild.il,natgeowild.il,,,,כן
 National Geographic,NationalGeographic.il,NationalGeographic.il,nationalgeographic.il,נשיונל.ג’יאוגרפיק.il | ערוץ.נשיונל.גיאוגרפיק.il,,כן
+IL - National Geographic Wild,nationalgeographicwild.il,nationalgeographicwild.il,,,,כן
+IL - Nature Channel,naturechannel.il,naturechannel.il,,,,כן
 NG WILD,NGWILD.il,NGWILD.il,ngwild.il,נ..ג’יאוגרפיק.WILD.HD.il,,כן
+IL - Nick,nick.il,nick.il,,,,כן
+IL - Nick Jr,nickjr.il,nickjr.il,,,,כן
+IL - Nickelodeon,nickelodeon.il,nickelodeon.il,,,,כן
 NTV MIR,NTVMIR.il,NTVMIR.il,ntvmir.il,NTV.MIR.il,,כן
 ONE,ONE.il,ONE.il,one.il,ONE.HD.il,tm104 | tm156,כן
+ONE 1,one1.il,one1.il,one1.il,,,כן
 ONE2,ONE2.il,ONE2.il,one2.il,ONE2.HD.il,tm157 | tm158,כן
+IL - PBS CARBONDALE,pbscarbondale.il,pbscarbondale.il,,,,כן
+IL - PBS MOLINE,pbsmoline.il,pbsmoline.il,,,,כן
+IL - PBSPEORIA,pbspeoria.il,pbspeoria.il,,,,כן
+IL - Peoria ABC WEEKD2,peoriaabcweekd2.il,peoriaabcweekd2.il,,,,כן
+IL - Peoria CBS WMBD,peoriacbswmbd.il,peoriacbswmbd.il,,,,כן
+IL - Peoria CW WEEKD3,peoriacwweekd3.il,peoriacwweekd3.il,,,,כן
+IL - Peoria NBC WEEK,peorianbcweek.il,peorianbcweek.il,,,,כן
+IL - primo figlio,primofiglio.il,primofiglio.il,,,,כן
+IL - primo giorno della mia vita,primogiornodellamiavita.il,primogiornodellamiavita.il,,,,כן
 PROTV INTERNATIONAL,PROTVINTERNATIONAL.il,PROTVINTERNATIONAL.il,protvinternational.il,,,כן
+IL - Quincy ABC KHQAD2,quincyabckhqad2.il,quincyabckhqad2.il,,,,כן
+IL - Quincy CBS KHQA,quincycbskhqa.il,quincycbskhqa.il,,,,כן
+IL - Quincy FOX WGEMD3,quincyfoxwgemd3.il,quincyfoxwgemd3.il,,,,כן
+IL - Quincy NBC WGEM,quincynbcwgem.il,quincynbcwgem.il,,,,כן
+IL - Radio 24 Sole 24 Ore TV,radio24sole24oretv.il,radio24sole24oretv.il,,,,כן
+IL - RapiniamoDuce,rapiniamoduce.il,rapiniamoduce.il,,,,כן
+IL - Reality Channel,realitychannel.il,realitychannel.il,,,,כן
 REN TV,RENTV.il,RENTV.il,rentv.il,,,כן
+IL - Reshet 13,reshet13.il,reshet13.il,,,,כן
+IL - Rockford ABC WTVO,rockfordabcwtvo.il,rockfordabcwtvo.il,,,,כן
+IL - Rockford CBS WIFR,rockfordcbswifr.il,rockfordcbswifr.il,,,,כן
+IL - Rockford FOX WQRF,rockfordfoxwqrf.il,rockfordfoxwqrf.il,,,,כן
+IL - Rockford NBC WREX,rockfordnbcwrex.il,rockfordnbcwrex.il,,,,כן
 RTL,RTL.il,RTL.il,rtl.il,,,כן
 RTM,RTM.il,RTM.il,rtm.il,,,כן
 RTR PLANETA,RTRPLANETA.il,RTRPLANETA.il,rtrplaneta.il,,,כן
 RTV INTERNATIONAL,RTVINTERNATIONAL.il,RTVINTERNATIONAL.il,,,,כן
 Russian Music Box,RussianMusicBox.il,RussianMusicBox.il,russianmusicbox.il,,,כן
+IL - Savri,savri.il,savri.il,,,,כן
 SHANSON TV,SHANSONTV.il,SHANSONTV.il,shansontv.il,,,כן
+IL - SHANSON TVil,shansontvil.il,shansontvil.il,,,,כן
 SKY NEWS,SKYNEWS.il,SKYNEWS.il,skynews.il,,,כן
+IL - Sottosole di Riccione,sottosolediriccione.il,sottosolediriccione.il,,,,כן
+IL - Spanish Drama Channel 1,spanishdramachannel1.il,spanishdramachannel1.il,,,,כן
+IL - Spanish Drama Channel 2,spanishdramachannel2.il,spanishdramachannel2.il,,,,כן
+IL - Sport 5 Livе,sport5livе.il,sport5livе.il,,,,כן
+SPORT 5 MAX,sport5max.il,sport5max.il,sport5max.il,,tm153 | tm21,כן
+IL - SPORT 5 MAXil,sport5maxil.il,sport5maxil.il,,,,כן
+IL - Sport 5 Mobile,sport5mobile.il,sport5mobile.il,,,,כן
+IL - Sport 5 Radio,sport5radio.il,sport5radio.il,,,,כן
+IL - Sport 5 Website,sport5website.il,sport5website.il,,,,כן
+IL - Sport 6,sport6.il,sport6.il,,,,כן
+IL - Star Channel,starchannel.il,starchannel.il,,,,כן
 טין ניק,Teennick.il,Teennick.il,teennick.il,ערוץ.TeenNick.il,,כן
 Telecafe,Telecafe.il,Telecafe.il,telecafe.il,,,כן
+IL - The Food Channel,thefoodchannel.il,thefoodchannel.il,,,,כן
+IL - The Mediterranean,themediterranean.il,themediterranean.il,,,,כן
+IL - The Mediterranean+,themediterraneanplus.il,themediterraneanplus.il,,,,כן
+IL - The Music Channel,themusicchannel.il,themusicchannel.il,,,,כן
 TLC,TLC.il,TLC.il,tlc.il,,,כן
+IL - Travel Channel,travelchannel.il,travelchannel.il,,,,כן
+IL - treno dei bambini,trenodeibambini.il,trenodeibambini.il,,,,כן
+IL - Turkish Drama 2,turkishdrama2.il,turkishdrama2.il,,,,כן
+IL - Turkish Drama 3,turkishdrama3.il,turkishdrama3.il,,,,כן
+IL - Turkish Drama Plus,turkishdramaplus.il,turkishdramaplus.il,,,,כן
+IL - Turkish Dramas,turkishdramas.il,turkishdramas.il,,,,כן
+IL - Turkish Dramas 2,turkishdramas2.il,turkishdramas2.il,,,,כן
+IL - Turkish Dramas 3,turkishdramas3.il,turkishdramas3.il,,,,כן
+IL - Turkish Dramas Plus,turkishdramasplus.il,turkishdramasplus.il,,,,כן
 TVCI,TVCI.il,TVCI.il,tvci.il,,,כן
 TVE,TVE.il,TVE.il,tve.il,,,כן
+IL - UEFA Nations League,uefanationsleague.il,uefanationsleague.il,,,,כן
+IL - UrbanaChampaign PBS WILL,urbanachampaignpbswill.il,urbanachampaignpbswill.il,,,,כן
+IL - US1 ABC Carterville,us1abccarterville.il,us1abccarterville.il,,,,כן
+IL - US1 ABC Champaign,us1abcchampaign.il,us1abcchampaign.il,,,,כן
+IL - US1 ABC Chicago,us1abcchicago.il,us1abcchicago.il,,,,כן
+IL - US1 ABC Peoria,us1abcpeoria.il,us1abcpeoria.il,,,,כן
+IL - US1 ABC Rockford,us1abcrockford.il,us1abcrockford.il,,,,כן
+IL - US1 CBS Central Illinois,us1cbscentralillinois.il,us1cbscentralillinois.il,,,,כן
+IL - US1 CBS Champaign,us1cbschampaign.il,us1cbschampaign.il,,,,כן
+IL - US1 CBS Chicago,us1cbschicago.il,us1cbschicago.il,,,,כן
+IL - US1 CBS Rock Island,us1cbsrockisland.il,us1cbsrockisland.il,,,,כן
+IL - US1 CBS Rockford,us1cbsrockford.il,us1cbsrockford.il,,,,כן
+IL - US1 CBS2 Chicago,us1cbs2chicago.il,us1cbs2chicago.il,,,,כן
+IL - US1 FOX Bloomington,us1foxbloomington.il,us1foxbloomington.il,,,,כן
+IL - US1 FOX Champaign,us1foxchampaign.il,us1foxchampaign.il,,,,כן
+IL - US1 FOX Chicago,us1foxchicago.il,us1foxchicago.il,,,,כן
+IL - US1 FOX Quincy,us1foxquincy.il,us1foxquincy.il,,,,כן
+IL - US1 FOX Rockford,us1foxrockford.il,us1foxrockford.il,,,,כן
+IL - US1 FOX Springfield,us1foxspringfield.il,us1foxspringfield.il,,,,כן
+IL - US1 NBC Chicago,us1nbcchicago.il,us1nbcchicago.il,,,,כן
+IL - US1 NBC Decatur,us1nbcdecatur.il,us1nbcdecatur.il,,,,כן
+IL - US1 NBC Quincy,us1nbcquincy.il,us1nbcquincy.il,,,,כן
+IL - US1 NBC Rockford,us1nbcrockford.il,us1nbcrockford.il,,,,כן
+IL - Vacation Channel,vacationchannel.il,vacationchannel.il,,,,כן
+וואמוס,vamos.il,vamos.il,vamos.il,,,כן
+IL - VH1 Classic,vh1classic.il,vh1classic.il,,,,כן
+IL - Viva Istanbul,vivaistanbul.il,vivaistanbul.il,,,,כן
 ויוה פרימיום,VivaPremium.il,VivaPremium.il,vivapremium.il,ויוה.פרימיום.il,,כן
+IL - Viva Telenovelas,vivatelenovelas.il,vivatelenovelas.il,,,,כן
+IL - Viva+,vivaplus.il,vivaplus.il,,,,כן
 Vremya,Vremya.il,Vremya.il,vremya.il,,,כן
+IL - World Action,worldaction.il,worldaction.il,,,,כן
+IL - World Action 2,worldaction2.il,worldaction2.il,,,,כן
+IL - Yalduti,yalduti.il,yalduti.il,,,,כן
+IL - Yam Tihoni,yamtihoni.il,yamtihoni.il,,,,כן
+IL - Yam Tihoni 2,yamtihoni2.il,yamtihoni2.il,,,,כן
+IL - Yam Tihoni Plus,yamtihoniplus.il,yamtihoniplus.il,,,,כן
+IL - YES ACTION,yesaction.il,yesaction.il,,,,כן
+IL - YES COMEDY,yescomedy.il,yescomedy.il,,,,כן
+IL - Yes Dark,yesdark.il,yesdark.il,,,,כן
+IL - Yes Diamonds,yesdiamonds.il,yesdiamonds.il,,,,כן
+IL - YES DOCO,yesdoco.il,yesdoco.il,,,,כן
+IL - YES Docu,yesdocu.il,yesdocu.il,,,,כן
+IL - YES DRAMA,yesdrama.il,yesdrama.il,,,,כן
+IL - Yes Israeli,yesisraeli.il,yesisraeli.il,,,,כן
+IL - YES Israeli Cinema,yesisraelicinema.il,yesisraelicinema.il,,,,כן
+IL - Yes Love,yeslove.il,yeslove.il,,,,כן
 yes MOVIES ACTION,yesMOVIESACTION.il,yesMOVIESACTION.il,yesmoviesaction.il,,,כן
 yes MOVIES COMEDY,yesMOVIESCOMEDY.il,yesMOVIESCOMEDY.il,yesmoviescomedy.il,,,כן
 yes MOVIES DRAMA,yesMOVIESDRAMA.il,yesMOVIESDRAMA.il,yesmoviesdrama.il,,,כן
 yes MOVIES KIDS,yesMOVIESKIDS.il,yesMOVIESKIDS.il,yesmovieskids.il,,,כן
+IL - Yes Plus Cinema,yespluscinema.il,yespluscinema.il,,,,כן
+IL - YES Plus Dark,yesplusdark.il,yesplusdark.il,,,,כן
+IL - YES Plus Diamonds,yesplusdiamonds.il,yesplusdiamonds.il,,,,כן
+IL - YES Plus Love,yespluslove.il,yespluslove.il,,,,כן
+IL - Yes Travel Channel,yestravelchannel.il,yestravelchannel.il,,,,כן
 yes TV ACTION,yesTVACTION.il,yesTVACTION.il,yestvaction.il,,,כן
 yes TV COMEDY,yesTVCOMEDY.il,yesTVCOMEDY.il,yestvcomedy.il,,,כן
 yes TV DRAMA,yesTVDRAMA.il,yesTVDRAMA.il,yestvdrama.il,,,כן
+IL - YES World Action,yesworldaction.il,yesworldaction.il,,,,כן
+IL - YES World Action 2,yesworldaction2.il,yesworldaction2.il,,,,כן
 yes דוקו,yesדוקו.il,yesדוקו.il,,,,כן
 yes קולנוע ישראלי,yesקולנועישראלי.il,yesקולנועישראלי.il,,,,כן
 yesBollywood,yesBollywood.il,yesBollywood.il,yesbollywood.il,,,כן
+יויו,yoyo.il,yoyo.il,yoyo.il,יויו.il,tm209,כן
 ZEE TV,ZEETV.il,ZEETV.il,zeetv.il,,,כן
 Zoom,Zoom.il,Zoom.il,zoom.il,,,כן
 ZOOM TOON,ZOOMTOON.il,ZOOMTOON.il,zoomtoon.il,ZOOM.Toon.il,tm214,כן
-בייבי,בייבי.il,בייבי.il,baby.il,בייבי.HD.il,tm210,כן
-בית+,בית+.il,בית+.il,homeplus.il,בית.+.HD.il,tm134,כן
+בייבי,בייבי.il,baby.il | בייבי.il,baby.il,בייבי.HD.il,tm210,כן
+בית+,בית+.il,homeplus.il | בית+.il,homeplus.il,בית.+.HD.il,tm134,כן
 בלומברג,בלומברג.il,בלומברג.il,bloomberg.il,,,כן
-ג'וניור,junior.il,ג'וניור.il,junior.il,ג’וניור.il,tm73,כן
+ג'וניור,junior.il,junior.il | ג'וניור.il,junior.il,ג’וניור.il,tm73,כן
 גרמניה SAT1,גרמניהSAT1.il,גרמניהSAT1.il,,,,כן
-דיסני,דיסניHD.il,דיסניHD.il,disney.il,דיסני.il,tm211,כן
-דיסני ג'וניור,disneyjunior.il,דיסניג'וניור.il,disneyjunior.il,דיסני.ג’וניור.il,tm212,כן
-דיסקברי,דיסקבריHD.il,דיסקבריHD.il,discovery.il,Discovery.HD.il | ערוץ.דיסקברי.il,tm217,כן
+דיסני,דיסניHD.il,disney.il | דיסניHD.il,disney.il,דיסני.il,tm211,כן
+דיסני ג'וניור,disneyjunior.il,disneyjunior.il | דיסניג'וניור.il,disneyjunior.il,דיסני.ג’וניור.il,tm212,כן
+דיסקברי,דיסקבריHD.il,discovery.il | דיסקבריHD.il,discovery.il,Discovery.HD.il | ערוץ.דיסקברי.il,tm217,כן
 הופ!,הופ!.il,הופ!.il,,,,כן
 החיים הטובים / GOOD LIFE+,החייםהטובים.il,החייםהטובים.il,goodlifeplus.il,GOOD.LIFE+.il,tm39,כן
-ים תיכוני+,הערוץהיםתיכוני+.il,הערוץהיםתיכוני+.il,yamtichoniplus.il,ים.תיכוני.+.il,tm93,כן
-ויוה,ויוה.il,ויוה.il,viva.il,,,כן
-ויוה וינטג',vivavintage.il,ויוהוינטג'.il,vivavintage.il,ויוה.וינטג.il,tm194,כן
+ים תיכוני+,הערוץהיםתיכוני+.il,הערוץהיםתיכוני+.il,yamtichoniplus.il,ים.תיכוני.+.il,,כן
+ויוה,ויוה.il,viva.il | ויוה.il,viva.il,,,כן
+ויוה וינטג',vivavintage.il,vivavintage.il | ויוהוינטג'.il,vivavintage.il,ויוה.וינטג.il,tm194,כן
 ויוה+,ויוה+.il,ויוה+.il,,,,כן
 ילדות ישראלית,ילדותישראלית.il,ילדותישראלית.il,childhood.il,ילדותי.il,tm207,כן
-ים תיכוני,יםתיכוני.il,יםתיכוני.il,yamtichoni.il,ים.תיכוני.il,tm199,כן
+ים תיכוני,יםתיכוני.il,yamtichoni.il | יםתיכוני.il,yamtichoni.il,ים.תיכוני.il,tm199,כן
 ישראל פלוס,ישראלפלוס.il,ישראלפלוס.il,,,,כן
 כאן 11,כאן11.il,כאן11.il,,כאן.11.il | ערוץ.11.כאן.שידור.חי.il,tm122 | tm4 | tm67,כן
-מכאן,מכאן.il,מכאן.il,channel11.il,מכאן.il,tm225,כן
+מכאן,מכאן.il,channel11.il | מכאן.il,channel11.il,מכאן.il,tm225,כן
 ניק ג'וניור,tm204,ניקג'וניור.il,,,,כן
 ניקלודיאון,ניקלודיאון.il,ניקלודיאון.il,nickolideon.il,,,כן
-ספורט 1,ספורט1HD.il,ספורט1HD.il,sport1.il,,,כן
-ספורט 2,ספורט2HD.il,ספורט2HD.il,sport2.il,,,כן
-ספורט 3,ספורט3HD.il,ספורט3HD.il,sport3.il,,,כן
-ספורט 4,ספורט4HD.il,ספורט4HD.il,sport4.il,,,כן
-ערוץ 14,ערוץ14.il,ערוץ14.il,channel14.il,ערוץ.14.HD.il | ערוץ.14.שידור.חי.il,tm118 | tm131 | tm45,כן
+ספורט 1,ספורט1HD.il,sport1.il | ספורט1HD.il,sport1.il,,,כן
+ספורט 2,ספורט2HD.il,sport2.il | ספורט2HD.il,sport2.il,,,כן
+ספורט 3,ספורט3HD.il,sport3.il | ספורט3HD.il,sport3.il,,,כן
+ספורט 4,ספורט4HD.il,sport4.il | ספורט4.il | ספורט4HD.il,sport4.il,,,כן
+IL - ספורט 5 לייב,ספורט5לייב.il,ספורט5לייב.il,,,,כן
+ערוץ 14,ערוץ14.il,channel14.il | ערוץ14.il,channel14.il,ערוץ.14.HD.il | ערוץ.14.שידור.חי.il,tm118 | tm131 | tm45,כן
 ערוץ 23 חינוכית,ערוץ23חינוכית.il,ערוץ23חינוכית.il,channel23education.il,,,כן
 ערוץ 24 החדש,ערוץ24החדש.il,ערוץ24החדש.il,,,tm11,כן
 ערוץ 98,ערוץ98.il,ערוץ98.il,,,,כן
 ערוץ WiZ,ערוץWiZ.il,ערוץWiZ.il,,,,כן
 ערוץ אגו,ערוץאגו.il,ערוץאגו.il,ego.il,,tm24,כן
 ערוץ בריאות,ערוץבריאות.il,ערוץבריאות.il,,,,כן
-ערוץ האוכל,ערוץהאוכל.il,ערוץהאוכל.il,foodchannel.il,,,כן
+ערוץ האוכל,ערוץהאוכל.il,foodchannel.il | ערוץהאוכל.il,foodchannel.il,,,כן
 דרמות טורקיות 2,ערוץהדרמותהטורקיות2.il,ערוץהדרמותהטורקיות2.il,dramaturkey2.il,ערוץ.הדרמות.הטורקיות.2.il,tm133,כן
 דרמות טורקיות 3,ערוץהדרמותהטורקיות3.il,ערוץהדרמותהטורקיות3.il,dramaturkey3.il,ערוץ.הדרמות.הטורקיות.3.il,tm91,כן
 דרמות טורקיות+,ערוץהדרמותהטורקיות+.il,ערוץהדרמותהטורקיות+.il,dramaturkeyplus.il,ערוץ.הדרמות.הטורקיות+.il,tm98,כן
 ערוץ ההומור,ערוץההומור.il,ערוץההומור.il,humour.il,ערוץ.ההומור.il,tm27,כן
-היסטוריה,ערוץההיסטוריה.il,היסטוריהHD.il | ערוץההיסטוריה.il,history.il,ערוץ.ההיסטוריה.il,tm124 | tm62,כן
-ערוץ הטיולים,ערוץהטיולים.il,ערוץהטיולים.il,travel.il,ערוץ.הטיולים.il,tm44,כן
+היסטוריה,ערוץההיסטוריה.il,history.il | היסטוריהHD.il | ערוץההיסטוריה.il,history.il,ערוץ.ההיסטוריה.il,tm124 | tm62,כן
+ערוץ הטיולים,ערוץהטיולים.il,travel.il | ערוץהטיולים.il,travel.il,ערוץ.הטיולים.il,tm44,כן
 ערוץ ההידברות,ערוץהידברות.il,ערוץהידברות.il,hidabrot.il,ערוץ.הידברות.il,tm223,כן
 ערוץ הכוכבים,ערוץהכוכבים.il,ערוץהכוכבים.il,stars.il,ערוץ.הכוכבים.il,tm205,כן
-ערוץ הכנסת,ערוץהכנסת.il,ערוץהכנסת.il,knesset.il,ערוץ.הכנסת.il,tm136,כן
+ערוץ הכנסת,ערוץהכנסת.il,knesset.il | ערוץהכנסת.il,knesset.il,ערוץ.הכנסת.il,tm136,כן
 ערוץ הנופש,ערוץהנופש.il,ערוץהנופש.il,norfesh.il,ערוץ.הנופש.il,tm17,כן
 ערוץ הסטייל,ערוץהסטייל.il,ערוץהסטייל.il,,,,כן
 ערוץ העיצוב,ערוץהעיצוב.il,ערוץהעיצוב.il,,,,כן
-ערוץ הריאליטי,ערוץהריאליטי.il,ערוץהריאליטי.il,reality.il,ערוץ.הריאליטי.il,tm13,כן
+ערוץ הריאליטי,ערוץהריאליטי.il,reality.il | ערוץהריאליטי.il,reality.il,ערוץ.הריאליטי.il,tm13,כן
 ערוץ השעשועונים,ערוץהשעשועונים.il,ערוץהשעשועונים.il,amusement.il,ערוץ.השעשועונים.il,tm64,כן
-קשת 12,קשת.il,קשת.il,channel12.il,ערוץ.12.שידור.חי.il | קשת.il,tm102 | tm141 | tm8,כן
-רשת 13,רשת.il,רשת.il,channel13.il,רשת.il,tm1 | tm58 | tm86,כן
+קשת 12,קשת.il,channel12.il | קשת.il,channel12.il,ערוץ.12.שידור.חי.il | קשת.il,tm102 | tm141 | tm8,כן
+רשת 13,רשת.il,channel13.il | רשת.il,channel13.il,רשת.il,tm1 | tm58 | tm86,כן
 il ערוץ המוזיקה,tm9,,,,tm9,כן
 מוזיקה 24,music24.il,,music24.il,מוסיקה.24.il,,כן
 Music IL,music.il,,music.il,מוזיקה.il.il,,כן
 NBA TV,tm59,,,,tm59,כן
 NEWSMAX,newsmax.il,,newsmax.il,NEWSMAX.il,,כן
-ONE 1,one1.il,,one1.il,,,כן
 One Doco,onedoco.il,,onedoco.il,ONE.DOCO.il,tm160,כן
 One Edge,oneedge.il,,oneedge.il,,,כן
-SPORT 5 MAX,sport5max.il,,sport5max.il,,tm153 | tm21,כן
 SPORT EDGE,sportedge.il,,sportedge.il,SPORT.EDGE.il,tm159,כן
 sport to  go 1,sport.to..go.1.il,,,sport.to..go.1.il,,לא
 sport to  go 2,sport.to..go.2.il,,,sport.to..go.2.il,,לא
@@ -182,16 +426,12 @@ yes+ DARK,tm137,,,,tm137,כן
 yes+ Diamonds,tm169,,,,tm169,כן
 yes+ LOVE,tm168,,,,tm168,כן
 אלג'זירה,אלגאזירה.il,,aljazeera.il,,,לא
-האח הגדול,האחהגדול.il,,bigbrother.il,האח.הגדול.LIVE.il,,לא
 הוט בידור ישראלי,hotisraelentertainment.il,,hotisraelentertainment.il,הוט.בידור.ישראלי.il,tm31,כן
 וואלה +,וואלה.+.il,,,וואלה.+.il,,לא
-וואמוס,vamos.il,,vamos.il,,,כן
 ויוה איסטנבול,vivainstanbul.il,,vivainstanbul.il,ויוה.איסטנבול.il,tm193,כן
 ויוה טלנובלות,vivatelanovela.il,,vivatelanovela.il,ויוה.טלנובלות.il,tm192,כן
 חינוכית,kaneducation.il,,kaneducation.il,כאן.חינוכית.il,tm216,כן
-יויו,yoyo.il,,yoyo.il,יויו.il,tm209,כן
 ים תיכוני 2,yamtichoni2.il,,yamtichoni2.il,ים.תיכוני.2.il,tm200,כן
-לוגי,logi.il,,logi.il,לוגי.il,tm89,כן
 ניקלודיאון שידור חי,nickolideonlive.il,,nickolideonlive.il,ניקלודיאון.שידור.חי.il,,כן
 סלקום ACTION,celcomactionmovies.il,,celcomactionmovies.il,סלקום.ACTION.MOVIES.il,tm188,כן
 סלקום COMEDY,celcomcomedymovies.il,,celcomcomedymovies.il,סלקום.COMEDY.MOVIES.il,tm187,כן
@@ -212,7 +452,6 @@ yes+ LOVE,tm168,,,,tm168,כן
 ערוץ 24 בשידור חי,ערוץ.24.בשידור.חי.il,,,ערוץ.24.בשידור.חי.il,,כן
 ערוץ 3,channel3.il,,channel3.il,ערוץ.3.שידור.חי.il,,כן
 ערוץ 8,channel8.il,,channel8.il,ערוץ.8.שידור.חי.il,,כן
-ערוץ 9,9.il,,9.il | channel9.il,ערוץ.9.il | ערוץ.9.שידור.חי.il,tm51,כן
 ערוץ one שידור חי,ערוץ.one.שידור.חי.il,,,ערוץ.one.שידור.חי.il,,כן
 ערוץ אגו שידור חי,egolive.il,,egolive.il,ערוץ.אגו.שידור.חי.il,,כן
 ערוץ ארץ נהדרת,greatcountry.il,,greatcountry.il,,tm96,כן
