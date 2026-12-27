@@ -1,0 +1,17 @@
+name: Walla probe
+on: workflow_dispatch
+jobs:
+  walla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install XMLTV
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xmltv-util
+      - name: List Walla channels
+        run: |
+          tv_grab_il --version || true
+          tv_grab_il --list-channels --quiet > channels.xml 2> err.txt || true
+          echo "--- errors:"; head -5 err.txt
+          echo "--- total channels:"; grep -c "<channel " channels.xml || true
+          echo "--- matches:"
+          grep -iE "קבלה|kabbal|66|walla|וואלה|togo|to go|קומדיה|comedy" channels.xml | head -40 || true
