@@ -4,21 +4,15 @@ import gzip, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 
 URLS = """
-https://af-play.com/xmltv.xml.gz
-http://epg.g-cdn.app/xmltv.xml.gz
-http://epg.team/tvteam.3.1.xml
-http://bethoven.af-stream.com:8080/epg.xml.gz
+https://github.com/giladtavor-droid/il-tv-guide/releases/download/guide/il-week.xml.gz
 http://epg.y666tv.cc/5.xml
+http://bethoven.af-stream.com:8080/epg.xml.gz
 https://iptv.online/epg/epg.xml.gz
-https://ip-tv.dev/epg/epg.xml.gz
-http://rasp.berry-stream.net:1600/epg.xml.gz
-http://satbiling.com/epg/epg.xml
-http://tchaikovsky.af-stream.com:8080/epg.xml.gz
-http://epg.one/epg.xml.gz
-https://epg.ru/epg.xml.gz
-http://epg.ru/epg.xml.gz
+https://iptv-epg.org/files/epg-il.xml.gz
+https://www.open-epg.com/files/israel.xml.gz
 """.split()
 HEB = re.compile("[\u0590-\u05FF]")
+WANT = re.compile(r"(to ?go|togo|וואלה|walla|קבלה|kabbal|ערוץ ?66|kabala|קומדיה ?13|13 ?קומדיה|13 ?comedy|comedy ?13)", re.I)
 IL = re.compile(r"(\.il|\bil\b|israel)", re.I)
 
 
@@ -36,7 +30,7 @@ def probe(url):
                     return h + (r.read(n - len(h)) if n > 0 else r.read())
                 return r.read(n)
         f = gzip.GzipFile(fileobj=Chain()) if gz else Chain()
-        total, il, il_ids, last, root = 0, 0, set(), "", None
+        total, il, il_ids, last, root, found = 0, 0, set(), "", None, []
         for ev, el in ET.iterparse(f, events=("start", "end")):
             if root is None:
                 root = el
@@ -45,12 +39,14 @@ def probe(url):
             if el.tag == "channel":
                 total += 1
                 names = [n.text or "" for n in el.findall("display-name")]
+                found += [n for n in names + [el.get("id", "")] if WANT.search(n)]
                 if any(HEB.search(n) for n in names) or IL.search(el.get("id", "")):
                     il += 1
                     il_ids.add(el.get("id"))
             elif el.get("channel") in il_ids:
                 last = max(last, el.get("start", "")[:8])
             root.clear()
+    print("   ערוצים שמתאימים ל-TO GO, וואלה, קבלה, קומדיה 13:", found[:20] or "אין", flush=True)
     return total, il, last, time.time() - t0
 
 
