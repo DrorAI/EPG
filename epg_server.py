@@ -24,6 +24,11 @@ ALTERNATES = {
 # מקורות שמוסיפים רק ערוצים שכבר קיימים, ורק ימים שאחרי הלוח הקיים
 EXTEND = {"http://epg.y666tv.cc/5.xml", "http://bethoven.af-stream.com:8080/epg.xml.gz"}
 HEBREW = re.compile("[\u0590-\u05FF]")
+# ערוצים שאינם ישראליים: IL הוא גם קוד המדינה אילינוי, ויש גם ערוצים איטלקיים
+EXCLUDE = re.compile(
+    r"(chicago|peoria|rockford|champaign|quincy|harrisburg|carbondale|molin|urbana|bloomington"
+    r"|carterville|illinois|\bUS1\b|flohoops|^event-|\bprimo\b|legame|mese degli dei"
+    r"|treno dei bambini|sottosole|rapiniamo|sole 24|déireann)", re.I)
 ISRAELI_ID = re.compile(r"(\.il$|\bil\b)", re.I)
 COLUMNS = ["iptv-epg", "open-epg", "epgshare", "amitu20", "y666tv", "af-stream"]  # עמודה לכל מקור, באותו סדר
 PORT = int(os.environ.get("PORT", 8080))
@@ -123,6 +128,8 @@ def build():
                 continue
             names = [n.text.strip() for n in ch.findall("display-name") if n.text and n.text.strip()]
             keys = [k for k in map(norm, names or [cid]) if k]
+            if cid not in fixed and any(EXCLUDE.search(x) for x in names + [cid]):
+                continue
             if url in EXTEND:  # רק ערוצים ישראליים שכבר קיימים אצלנו
                 if not (any(HEBREW.search(n) for n in names) or ISRAELI_ID.search(cid)):
                     continue
