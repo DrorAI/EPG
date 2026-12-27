@@ -15,6 +15,8 @@ http://rasp.berry-stream.net:1600/epg.xml.gz
 http://satbiling.com/epg/epg.xml
 http://tchaikovsky.af-stream.com:8080/epg.xml.gz
 http://epg.one/epg.xml.gz
+https://epg.ru/epg.xml.gz
+http://epg.ru/epg.xml.gz
 """.split()
 HEB = re.compile("[\u0590-\u05FF]")
 IL = re.compile(r"(\.il|\bil\b|israel)", re.I)
