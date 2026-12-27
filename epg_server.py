@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """שרת EPG: ממזג קובצי XMLTV ומגיש אותם ב-HTTP. ללא ספריות חיצוניות."""
+from datetime import datetime, timedelta
 import copy, csv, gzip, html, os, re, sys, threading, time, urllib.request
 import xml.etree.ElementTree as ET
 from functools import partial
@@ -10,8 +11,21 @@ SOURCES = [  # לפי סדר עדיפות
     "https://www.open-epg.com/files/israel.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_IL1.xml.gz",
     "https://raw.githubusercontent.com/amitu20/il-epg/main/epg.xml.gz",
+    "http://epg.y666tv.cc/5.xml",
+    "http://bethoven.af-stream.com:8080/epg.xml.gz",
 ]
-COLUMNS = ["iptv-epg", "open-epg", "epgshare", "amitu20"]  # עמודה לכל מקור, באותו סדר
+# גיבויים: אם הכתובת הראשית נכשלת, מנסים את אלה (אותו קובץ בשרתים אחרים)
+ALTERNATES = {
+    "http://bethoven.af-stream.com:8080/epg.xml.gz": [
+        "http://tchaikovsky.af-stream.com:8080/epg.xml.gz",
+        "http://rasp.berry-stream.net:1600/epg.xml.gz",
+    ],
+}
+# מקורות שמוסיפים רק ערוצים שכבר קיימים, ורק ימים שאחרי הלוח הקיים
+EXTEND = {"http://epg.y666tv.cc/5.xml", "http://bethoven.af-stream.com:8080/epg.xml.gz"}
+HEBREW = re.compile("[\u0590-\u05FF]")
+ISRAELI_ID = re.compile(r"(\.il$|\bil\b)", re.I)
+COLUMNS = ["iptv-epg", "open-epg", "epgshare", "amitu20", "y666tv", "af-stream"]  # עמודה לכל מקור, באותו סדר
 PORT = int(os.environ.get("PORT", 8080))
 REFRESH_HOURS = 12
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
@@ -49,6 +63,19 @@ def fetch(url):
     return ET.fromstring(data)
 
 
+def utc(s):
+    """זמן התחלה/סיום של XMLTV כ-datetime ב-UTC, לצורך השוואה בין מקורות."""
+    try:
+        dt = datetime.strptime(s[:14], "%Y%m%d%H%M%S")
+        m = re.search(r"([+-])(\d{2})(\d{2})", s[14:])
+        if m:
+            off = timedelta(hours=int(m[2]), minutes=int(m[3]))
+            dt = dt - off if m[1] == "+" else dt + off
+        return dt
+    except Exception:
+        return datetime.min
+
+
 def norm(name):
     name = re.sub(r"\.il\b|\b(hd|fhd|sd|il)\b", "", name.lower())
     return re.sub(r"[^0-9a-zא-ת+]", "", name)
@@ -79,10 +106,14 @@ def build():
         lookup.setdefault(norm(name), main)
     ok = 0
     for url in SOURCES:
-        try:
-            root = fetch(url)
-        except Exception as e:
-            print(f"שגיאה ב-{url}: {e}", flush=True)
+        root = None
+        for u in [url] + ALTERNATES.get(url, []):
+            try:
+                root = fetch(u)
+                break
+            except Exception as e:
+                print(f"שגיאה ב-{u}: {e}", flush=True)
+        if root is None:
             continue
         ok += 1
         idmap = {}
@@ -92,6 +123,12 @@ def build():
                 continue
             names = [n.text.strip() for n in ch.findall("display-name") if n.text and n.text.strip()]
             keys = [k for k in map(norm, names or [cid]) if k]
+            if url in EXTEND:  # רק ערוצים ישראליים שכבר קיימים אצלנו
+                if not (any(HEBREW.search(n) for n in names) or ISRAELI_ID.search(cid)):
+                    continue
+                m = fixed.get(cid) or (cid if cid in channels else next((lookup[k] for k in keys if k in lookup), None))
+                if m not in channels:
+                    continue
             main = fixed.get(cid) or (cid if cid in channels else next((lookup[k] for k in keys if k in lookup), cid))
             if main not in channels:
                 channels[main] = {"el": ch, "name": names[0] if names else cid, "aliases": set()}
@@ -108,7 +145,13 @@ def build():
                 p.set("channel", main)
                 found.setdefault(main, []).append(p)
         for main, items in found.items():
-            programmes.setdefault(main, items)  # מקור אחד לערוץ, בלי חפיפות
+            cur = programmes.get(main)
+            if cur is None:
+                programmes[main] = items  # המקור הראשון שיש לו לוח
+            elif url in EXTEND:
+                # מוסיפים רק מה שמתחיל אחרי סוף הלוח הקיים, בלי חפיפות
+                end = max(max(utc(p.get("stop") or ""), utc(p.get("start") or "")) for p in cur)
+                cur.extend(p for p in items if utc(p.get("start") or "") >= end)
         print(f"{url}: {len(idmap)} ערוצים", flush=True)
 
     if not ok or not channels:
