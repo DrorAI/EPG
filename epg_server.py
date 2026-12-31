@@ -13,6 +13,7 @@ SOURCES = [  # לפי סדר עדיפות
     "https://raw.githubusercontent.com/amitu20/il-epg/main/epg.xml.gz",
     "http://epg.y666tv.cc/5.xml",
     "http://bethoven.af-stream.com:8080/epg.xml.gz",
+    "https://github.com/giladtavor-droid/il-tv-guide/releases/download/guide/il-week.xml.gz",
 ]
 # גיבויים: אם הכתובת הראשית נכשלת, מנסים את אלה (אותו קובץ בשרתים אחרים)
 ALTERNATES = {
@@ -22,7 +23,9 @@ ALTERNATES = {
     ],
 }
 # מקורות שמוסיפים רק ערוצים שכבר קיימים, ורק ימים שאחרי הלוח הקיים
-EXTEND = {"http://epg.y666tv.cc/5.xml", "http://bethoven.af-stream.com:8080/epg.xml.gz"}
+EXTEND = {"http://epg.y666tv.cc/5.xml", "http://bethoven.af-stream.com:8080/epg.xml.gz",
+          "https://github.com/giladtavor-droid/il-tv-guide/releases/download/guide/il-week.xml.gz"}
+ALL_ISRAELI = {"https://github.com/giladtavor-droid/il-tv-guide/releases/download/guide/il-week.xml.gz"}  # כל ערוציו ישראליים, אין צורך לסנן לפי שפה
 HEBREW = re.compile("[\u0590-\u05FF]")
 # ערוצים שאינם ישראליים: IL הוא גם קוד המדינה אילינוי, ויש גם ערוצים איטלקיים
 EXCLUDE = re.compile(
@@ -30,7 +33,7 @@ EXCLUDE = re.compile(
     r"|carterville|illinois|\bUS1\b|flohoops|^event-|\bprimo\b|legame|mese degli dei"
     r"|treno dei bambini|sottosole|rapiniamo|sole 24|déireann)", re.I)
 ISRAELI_ID = re.compile(r"(\.il$|\bil\b)", re.I)
-COLUMNS = ["iptv-epg", "open-epg", "epgshare", "amitu20", "y666tv", "af-stream"]  # עמודה לכל מקור, באותו סדר
+COLUMNS = ["iptv-epg", "open-epg", "epgshare", "amitu20", "y666tv", "af-stream", "il-tv-guide"]  # עמודה לכל מקור, באותו סדר
 PORT = int(os.environ.get("PORT", 8080))
 REFRESH_HOURS = 12
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
@@ -131,7 +134,7 @@ def build():
             if cid not in fixed and any(EXCLUDE.search(x) for x in names + [cid]):
                 continue
             if url in EXTEND:  # רק ערוצים ישראליים שכבר קיימים אצלנו
-                if not (any(HEBREW.search(n) for n in names) or ISRAELI_ID.search(cid)):
+                if url not in ALL_ISRAELI and not (any(HEBREW.search(n) for n in names) or ISRAELI_ID.search(cid)):
                     continue
                 m = fixed.get(cid) or (cid if cid in channels else next((lookup[k] for k in keys if k in lookup), None))
                 if m not in channels:
